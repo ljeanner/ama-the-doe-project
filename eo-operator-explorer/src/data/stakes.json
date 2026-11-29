@@ -1,0 +1,70 @@
+{
+  "baseline": [
+    {
+      "id": "stake-latency",
+      "indicator": "Request-to-image latency",
+      "value": "24 hours",
+      "big": "24 h",
+      "pain": "pain-urgent"
+    },
+    {
+      "id": "stake-backlog",
+      "indicator": "Processing backlog",
+      "value": "Multi-day delays",
+      "big": "Multi-day",
+      "pain": "pain-processing"
+    },
+    {
+      "id": "stake-offering",
+      "indicator": "Service offering",
+      "value": "Standard (no guaranteed delivery time)",
+      "big": "Standard",
+      "pain": "pain-planning"
+    }
+  ],
+  "drivers": [
+    { "driver": "Imagery demand in under 4 hours", "impact": "Strong growth" },
+    { "driver": "Civil protection", "impact": "Greater need for responsiveness" },
+    { "driver": "Defence", "impact": "Need for near-real-time intelligence" }
+  ],
+  "driversPeriod": "2026–2028",
+  "valueAtStake": {
+    "text": "Emergency and defence customers are willing to pay a significant premium (3–5× the standard price) for guaranteed delivery in under 4 hours — a guarantee current processes cannot provide.",
+    "items": [
+      {
+        "id": "stake-premium",
+        "big": "3–5×",
+        "label": "standard price premium for guaranteed delivery in under 4 hours",
+        "pain": "pain-urgent"
+      },
+      {
+        "id": "stake-revenue",
+        "big": "€60M",
+        "label": "new annual revenue opportunity",
+        "pain": "pain-urgent"
+      },
+      {
+        "id": "stake-downlink",
+        "big": "+30%",
+        "label": "downlink capacity recoverable from better allocation",
+        "pain": "pain-downlink"
+      },
+      { "id": "stake-nosats", "big": "0", "label": "new satellites needed", "pain": "pain-planning" }
+    ]
+  },
+  "regulatoryDrivers": [
+    "Future EU Space Act (stronger resilience requirements)",
+    "New cybersecurity obligations (stronger operational controls)",
+    "Growing requirements for traceability and accountability"
+  ],
+  "costOfInaction": [
+    { "factor": "Manual processes", "impact": "Insufficient responsiveness", "pain": "pain-planning" },
+    { "factor": "Daily planning", "impact": "Loss of urgent requests", "pain": "pain-urgent" },
+    { "factor": "Competitive pressure", "impact": "Loss of market share", "pain": "pain-urgent" },
+    {
+      "factor": "Customer satisfaction",
+      "impact": "Damage to the operator's reputation",
+      "pain": "pain-urgent"
+    }
+  ]
+}

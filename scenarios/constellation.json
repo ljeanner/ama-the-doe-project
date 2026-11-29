@@ -1,0 +1,13 @@
+{
+  "planes": 5,
+  "satsPerPlane": 6,
+  "altitudeKm": 550,
+  "inclinationDeg": 97.6,
+  "raanSpacingDeg": 36,
+  "inPlaneSpacingDeg": 60,
+  "interPlanePhaseDeg": 12,
+  "sensorPattern": ["radar", "optical"],
+  "namePrefix": { "radar": "SAR", "optical": "OPT" },
+  "maxAccessKm": { "radar": 500, "optical": 400 },
+  "planeColors": ["#f87171", "#fb923c", "#a3e635", "#2dd4bf", "#a78bfa"]
+}

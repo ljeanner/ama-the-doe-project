@@ -1,0 +1,23 @@
+import React, { useState } from 'react';
+import { ActionButton, BackgroundRecord, Card, Heading, Links, Meta, Status, Tabs, dateTime, day, href, isActive, time, type WorkspaceProps } from './shared';
+
+export function Delivery(props: WorkspaceProps & { catalogueOnly?: boolean }) {
+  const { data, act, busy } = props;
+  const [tab, setTab] = useState<'pending' | 'catalogue'>(props.catalogueOnly ? 'catalogue' : 'pending');
+  const productId = data.business.records.find(record => record.id === props.selectedId)?.productId;
+  const product = data.business.products.find(product => product.id === productId);
+  return <>
+    <Heading eyebrow="PRODUCT OPERATIONS / CUSTOMER DELIVERY" title="Publication & delivery"><Status tone="blue">Catalogue access control</Status></Heading>
+    {!props.catalogueOnly && <Tabs value={tab} onChange={setTab} tabs={[{ id: 'pending', label: 'Delivery record' }, { id: 'catalogue', label: `Product catalogue (${data.business.products.length})` }]} />}
+    {tab === 'catalogue' && <Card title="Product catalogue"><p className="fine padded">Metadata only. No raster content or thumbnails are served; imagery access and analysis require an authorized storage and processing connection.</p><div className="table-scroll"><table><thead><tr><th>Product / type</th><th>Request</th><th>Customer</th><th>Quality</th><th>Published UTC</th><th>Delivery</th></tr></thead><tbody>{data.business.products.map(item => <tr key={item.id}><td><a href={href('delivery', item.requestId)} onClick={() => setTab('pending')}>{item.id}</a><span className="cell-sub">{item.name}</span></td><td>{item.requestId}</td><td>{data.reference.customers.find(customer => customer.id === item.customerId)?.name}</td><td><Status tone={item.quality === 'Approved' ? 'good' : 'warn'}>{item.quality}</Status></td><td>{time(item.publishedAt)}</td><td><Status>{item.status}</Status></td></tr>)}</tbody></table></div></Card>}
+    {tab === 'pending' && (!isActive(props) ? <><BackgroundRecord {...props} />{product?.publishedAt && <a className="btn" href={`/api/products/${product.id}/manifest`}>Download product manifest</a>}</> : <div className="two-col">
+      <Card title={product?.id ?? 'Awaiting finished product'} aside={<Status tone={product?.deliveredAt ? 'good' : 'warn'}>{product?.status ?? 'Not produced'}</Status>}>
+        <div className="padded"><div className="product-sheet"><span className="product-mark" aria-hidden="true">▧</span><div><p className="overline">OPTICAL / QUALITY-GATED RELEASE</p><h3>{data.state.request.product}</h3><p>Attica, Greece · {day(data.business.acquisition?.start)}</p></div></div><Meta values={[['Product', product?.id], ['Customer', 'Greek Civil Protection'], ['Request', props.selectedId], ['Acquisition', product?.acquisitionId], ['Raw dataset', product?.rawId], ['Processing job', product?.jobId], ['Satellite', product?.satelliteId], ['Quality status', product?.quality], ['Publication UTC', dateTime(product?.publishedAt)], ['Delivery UTC', dateTime(product?.deliveredAt)]]} />
+          <div className="action-bar"><ActionButton act={act} action={{ action: 'publish' }} busy={busy} disabled={data.state.phase !== 'quality-approved'}>Publish to catalogue</ActionButton><ActionButton act={act} action={{ action: 'deliver' }} busy={busy} disabled={data.state.phase !== 'published'}>Complete customer delivery</ActionButton></div>
+          {product?.publishedAt && <a className="btn" href={`/api/products/${product.id}/manifest`}>Download product manifest</a>}
+        </div><Links request={props.selectedId} targets={['production', 'portal', 'occ']} />
+      </Card>
+      <div><Card title="Rights & distribution"><div className="padded"><Meta values={[['Authorized account', data.reference.ids.customer], ['Permitted use', 'Civil protection assessment'], ['Distribution', 'Customer portal / licensed recipients'], ['Reference CRS', data.reference.aoi.crs], ['Delivery channel', 'Portal publication + customer notification'], ['Notification', data.business.delivery?.status ?? 'Not sent']]} /><p className="fine">Publication makes the product accessible to the authorized customer. Delivery is a separate acknowledgement event.</p></div></Card><Card title="Delivery service level"><div className="padded"><Meta values={[['Contractual deadline', `${time(data.state.request.deadline)} UTC`], ['Actual delivery', time(product?.deliveredAt)], ['SLA result', data.sla.status]]} />{data.sla.lateMin !== null && data.sla.lateMin > 0 && <div className="warning-box">Deadline breached by {Math.floor(data.sla.lateMin / 60)}h {String(data.sla.lateMin % 60).padStart(2, '0')}m. See the request journey for the contributing handoffs and queues.</div>}</div></Card></div>
+    </div>)}
+  </>;
+}

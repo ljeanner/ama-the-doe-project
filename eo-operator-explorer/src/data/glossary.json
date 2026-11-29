@@ -1,0 +1,254 @@
+[
+  {
+    "id": "aerospace",
+    "term": "Aerospace (Earth & Space Observation)",
+    "short": "Aviation and space; here, satellites that image the Earth.",
+    "definition": "Aerospace covers aviation and space. Earth observation means satellites capture images of the Earth's surface, which are turned into products and services such as maps, monitoring and change detection.",
+    "forThisOperator": "The operator's industry: it sells imagery and analytics to emergency agencies, agriculture and defence.",
+    "linkedObjects": [
+      { "kind": "earth", "id": "earth" },
+      { "kind": "hq", "id": "hq-rome" }
+    ],
+    "keyTerm": true,
+    "related": ["constellation", "change-detection"]
+  },
+  {
+    "id": "constellation",
+    "term": "Constellation",
+    "short": "A group of satellites operated as one system.",
+    "definition": "A group of satellites operated as one system. More satellites means any given area is revisited more often.",
+    "forThisOperator": "30 satellites to schedule. Today their schedule is built once a day, so a satellite can fly over an urgent area without having been tasked to image it.",
+    "linkedObjects": [
+      { "kind": "satellite", "id": "*" },
+      { "kind": "orbit", "id": "*" }
+    ],
+    "keyTerm": true,
+    "related": ["radar-optical", "orbital-constraints", "sun-synchronous"]
+  },
+  {
+    "id": "radar-optical",
+    "term": "Radar and optical satellites",
+    "short": "Radar sees through clouds and night; optical needs daylight and clear skies.",
+    "definition": "Optical satellites work like cameras (visible / infrared): easy-to-read images, but they need daylight and clear skies. Radar satellites (SAR, Synthetic Aperture Radar) send microwave pulses and record the echo: they see through clouds and at night.",
+    "forThisOperator": "Choosing the right sensor depends on the weather forecast, one more input the planners must reconcile by hand. For floods under cloud cover, only radar works.",
+    "linkedObjects": [
+      { "kind": "satellite", "id": "SAR-01" },
+      { "kind": "satellite", "id": "OPT-01" },
+      { "kind": "cloud", "id": "*" }
+    ],
+    "keyTerm": true,
+    "related": ["sar"]
+  },
+  {
+    "id": "orbital-constraints",
+    "term": "Orbital constraints",
+    "short": "When and how a satellite can see an area.",
+    "definition": "Limits imposed by the satellite's trajectory: it only flies over an area at certain times (access windows) and has limited pointing angle, onboard power and memory.",
+    "forThisOperator": "One of the four inputs of the daily planning cycle. Because the plan is fixed for the day, urgent requests \"frequently miss the next satellite pass\".",
+    "linkedObjects": [
+      { "kind": "orbit", "id": "*" },
+      { "kind": "missedPass", "id": "*" }
+    ],
+    "keyTerm": true,
+    "related": ["pass-access-window", "planning-cycle"]
+  },
+  {
+    "id": "ground-stations",
+    "term": "Ground stations",
+    "short": "Antennas that command satellites and receive their data.",
+    "definition": "Antennas on the ground that send commands to satellites (uplink) and receive their data (downlink). A satellite can only transmit while it is in view of a station — about 8–10 minutes per pass at 550 km.",
+    "forThisOperator": "Station availability is another input of the daily plan; a new plan can only reach a satellite during a station pass.",
+    "linkedObjects": [
+      { "kind": "station", "id": "*" },
+      { "kind": "footprint", "id": "*" }
+    ],
+    "keyTerm": true,
+    "related": ["downlink", "elevation-mask", "footprint-term"]
+  },
+  {
+    "id": "downlink",
+    "term": "Downlink",
+    "short": "Data transmitted from a satellite to a ground station.",
+    "definition": "Transmission of data from a satellite to a ground station. Capacity is limited by data rate × contact time.",
+    "forThisOperator": "Downlink time is scarce, yet today part of it is \"used on low-value images\" while urgent data waits on board.",
+    "linkedObjects": [
+      { "kind": "beam", "id": "*" },
+      { "kind": "station", "id": "*" }
+    ],
+    "keyTerm": true,
+    "related": ["ground-stations", "processing-backlog"]
+  },
+  {
+    "id": "eu-space-act",
+    "term": "EU Space Act (proposed)",
+    "short": "Proposed EU regulation on space activities, from 2030.",
+    "definition": "A proposed EU regulation on space activities, with application targeted from 2030. It addresses safety, resilience and sustainability of space operations.",
+    "forThisOperator": "Will strengthen resilience requirements and demand more traceability and accountability in operations.",
+    "linkedObjects": [{ "kind": "regulation", "id": "reg-spaceact" }],
+    "keyTerm": true
+  },
+  {
+    "id": "copernicus-policy",
+    "term": "Copernicus data policy",
+    "short": "Rules for access, licensing and redistribution of Copernicus data.",
+    "definition": "Copernicus is the EU Earth-observation programme, run with ESA. Its data policy governs access, licensing and redistribution of data.",
+    "forThisOperator": "The operator must manage licences and usage rights for the data it uses and distributes.",
+    "linkedObjects": [{ "kind": "regulation", "id": "reg-copernicus" }],
+    "keyTerm": true,
+    "related": ["esa-copernicus-interfaces"]
+  },
+  {
+    "id": "gdpr",
+    "term": "GDPR",
+    "short": "EU personal-data regulation.",
+    "definition": "The EU regulation on personal data. It applies when very detailed imagery or request data could identify people.",
+    "forThisOperator": "Data protection requirement for products and customer requests.",
+    "linkedObjects": [{ "kind": "regulation", "id": "reg-gdpr" }],
+    "keyTerm": true
+  },
+  {
+    "id": "dual-use",
+    "term": "Dual-use export controls",
+    "short": "EU rules on goods and technology with civil and military uses.",
+    "definition": "EU rules on goods and technologies that have both civil and military uses. Satellite imagery and related technology can fall within scope.",
+    "forThisOperator": "Every request must be screened for export controls and sensitive uses before it can be planned.",
+    "linkedObjects": [
+      { "kind": "hq", "id": "hq-rome" },
+      { "kind": "regulation", "id": "reg-dualuse" }
+    ],
+    "keyTerm": true
+  },
+  {
+    "id": "nis2",
+    "term": "NIS2",
+    "short": "EU cybersecurity directive; the space sector is in scope.",
+    "definition": "The EU cybersecurity directive for essential and important entities; the space sector is in scope.",
+    "forThisOperator": "Cybersecurity obligations for the ground segment (stations, mission control).",
+    "linkedObjects": [
+      { "kind": "station", "id": "*" },
+      { "kind": "hq", "id": "hq-rome" },
+      { "kind": "regulation", "id": "reg-nis2" }
+    ],
+    "keyTerm": true
+  },
+  {
+    "id": "esa-copernicus-interfaces",
+    "term": "ESA and Copernicus interfaces",
+    "short": "Technical and contractual links with ESA and Copernicus.",
+    "definition": "Technical and contractual connections with the European Space Agency (customer, partner, data provider) and the Copernicus programme (an operator can supply imagery as a \"Contributing Mission\" and use Copernicus data).",
+    "forThisOperator": "Requests can come from these systems, and products must respect their formats and usage rights.",
+    "linkedObjects": [{ "kind": "hq", "id": "hq-rome" }],
+    "keyTerm": true,
+    "related": ["copernicus-policy"]
+  },
+  {
+    "id": "station-network",
+    "term": "Ground station network (Norway, Spain, Kenya)",
+    "short": "Why the three stations are where they are.",
+    "definition": "Where the stations are matters. A high-latitude station (Norway) sees polar-orbiting satellites on most orbits; Spain covers southern Europe close to European customers; Kenya, near the equator, covers low latitudes.",
+    "forThisOperator": "The network gives many downlink windows every day — the capacity exists, the question is how it is used.",
+    "linkedObjects": [{ "kind": "station", "id": "*" }],
+    "keyTerm": true,
+    "related": ["ground-stations"]
+  },
+  {
+    "id": "sar",
+    "term": "SAR (Synthetic Aperture Radar)",
+    "short": "Radar imaging that works day and night, through clouds.",
+    "definition": "A radar that builds an image from microwave echoes as the satellite moves. It does not depend on sunlight or clear skies.",
+    "forThisOperator": "Half of the fleet (15 satellites) is radar — the only sensor usable for floods under cloud.",
+    "linkedObjects": [{ "kind": "satellite", "id": "SAR-01" }],
+    "keyTerm": false
+  },
+  {
+    "id": "sun-synchronous",
+    "term": "Sun-synchronous orbit",
+    "short": "Near-polar orbit that passes at a constant local solar time.",
+    "definition": "A near-polar orbit (about 97.6° inclination at 550 km) whose plane keeps a fixed angle to the Sun, so the satellite passes over a place at about the same local time each day.",
+    "forThisOperator": "The five orbital planes of the fleet are modelled as sun-synchronous orbits at 550 km.",
+    "linkedObjects": [{ "kind": "orbit", "id": "*" }],
+    "keyTerm": false
+  },
+  {
+    "id": "pass-access-window",
+    "term": "Pass / access window",
+    "short": "A period when a satellite can see a station or an area.",
+    "definition": "A pass is a period when a satellite is visible from a ground station. An access window is a period when it can image a given area.",
+    "forThisOperator": "Satellites often have an access window over an urgent area that the frozen daily plan does not use.",
+    "linkedObjects": [{ "kind": "missedPass", "id": "*" }],
+    "keyTerm": false
+  },
+  {
+    "id": "footprint-term",
+    "term": "Footprint (visibility cone)",
+    "short": "The ground area from which a satellite is visible.",
+    "definition": "The ground area within which a satellite is above the elevation mask of a station. At 550 km and a 10° mask its radius is about 1,660 km.",
+    "forThisOperator": "Each station's footprint shows where its antenna can talk to satellites.",
+    "linkedObjects": [{ "kind": "footprint", "id": "*" }],
+    "keyTerm": false
+  },
+  {
+    "id": "elevation-mask",
+    "term": "Elevation mask",
+    "short": "Minimum angle above the horizon for a usable contact.",
+    "definition": "The minimum elevation angle of a satellite above the horizon (here 10°) for an antenna to track it reliably. A higher mask means a smaller footprint and shorter passes.",
+    "forThisOperator": "All three stations use a 10° elevation mask.",
+    "linkedObjects": [{ "kind": "footprint", "id": "*" }],
+    "keyTerm": false
+  },
+  {
+    "id": "sla",
+    "term": "SLA (service-level agreement)",
+    "short": "A guaranteed delivery time or quality level.",
+    "definition": "A commitment on how fast or how well a service is delivered, for example imagery delivered in under 4 hours.",
+    "forThisOperator": "Today's offering is standard, with no guaranteed delivery time.",
+    "linkedObjects": [{ "kind": "stake", "id": "stake-offering" }],
+    "keyTerm": false
+  },
+  {
+    "id": "mission-control",
+    "term": "Mission control centre",
+    "short": "Where satellites and planning are managed.",
+    "definition": "The facility where operators plan, command and monitor the satellites and manage customer requests.",
+    "forThisOperator": "Located at headquarters in Rome, where planners build the daily plan.",
+    "linkedObjects": [{ "kind": "hq", "id": "hq-rome" }],
+    "keyTerm": false
+  },
+  {
+    "id": "planning-cycle",
+    "term": "Planning cycle & cut-off",
+    "short": "The daily routine that fixes what satellites will do.",
+    "definition": "A planning cycle is the routine that decides what each satellite will image. The cut-off is the time after which new requests wait for the next cycle.",
+    "forThisOperator": "Illustratively, requests are frozen at 16:00 and the plan is built manually until 20:00. Anything later waits a day.",
+    "linkedObjects": [{ "kind": "hq", "id": "hq-rome" }],
+    "keyTerm": false,
+    "related": ["tasking"]
+  },
+  {
+    "id": "tasking",
+    "term": "Tasking",
+    "short": "Instructing a satellite to image a specific area.",
+    "definition": "Telling a satellite what to image and when. A satellite that is not tasked simply flies by.",
+    "forThisOperator": "Tasking only happens through the daily plan uploaded during a station pass.",
+    "linkedObjects": [{ "kind": "request", "id": "*" }],
+    "keyTerm": false
+  },
+  {
+    "id": "processing-backlog",
+    "term": "Processing backlog",
+    "short": "Raw data waiting to become a usable product.",
+    "definition": "Raw satellite data must be processed into products. When the queue is long, data waits.",
+    "forThisOperator": "Multi-day delays due to queues.",
+    "linkedObjects": [{ "kind": "hq", "id": "hq-rome" }],
+    "keyTerm": false
+  },
+  {
+    "id": "change-detection",
+    "term": "Change detection",
+    "short": "Finding what changed between two images.",
+    "definition": "Comparing images of the same place at different times to detect changes such as flooding, construction or crop growth.",
+    "forThisOperator": "A core product for emergency and agriculture customers.",
+    "linkedObjects": [{ "kind": "earth", "id": "earth" }],
+    "keyTerm": false
+  }
+]

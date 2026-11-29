@@ -1,0 +1,122 @@
+{
+  "facts": "Mission planning relies on daily cycles that must reconcile customer acquisition requests, orbital constraints, ground station availability and weather and cloud-cover forecasts; prioritisation is manual.",
+  "inputs": [
+    {
+      "id": "input-requests",
+      "title": "Customer acquisition requests",
+      "term": "tasking",
+      "highlight": "requests"
+    },
+    {
+      "id": "input-orbital",
+      "title": "Orbital constraints",
+      "term": "orbital-constraints",
+      "highlight": "orbits"
+    },
+    {
+      "id": "input-stations",
+      "title": "Ground station availability",
+      "term": "ground-stations",
+      "highlight": "stations"
+    },
+    {
+      "id": "input-weather",
+      "title": "Weather and cloud-cover forecasts",
+      "term": "radar-optical",
+      "highlight": "clouds"
+    }
+  ],
+  "timing": { "cutoffHour": 16, "planReadyHour": 20 },
+  "steps": [
+    {
+      "id": "step-collect",
+      "step": "Collect requests",
+      "description": "Customer requests arrive through the day (portal, email, API) and are screened (export control, dual use, licences).",
+      "timing": "All day",
+      "highlight": "requests"
+    },
+    {
+      "id": "step-cutoff",
+      "step": "Planning cut-off",
+      "description": "Requests received after the cut-off wait for the next cycle.",
+      "timing": "16:00",
+      "highlight": "requests"
+    },
+    {
+      "id": "step-plan",
+      "step": "Build the daily plan",
+      "description": "Planners reconcile the four inputs and prioritise requests manually.",
+      "timing": "16:00 – 20:00",
+      "highlight": "hq"
+    },
+    {
+      "id": "step-upload",
+      "step": "Upload the plan",
+      "description": "Commands reach each satellite only during a ground station pass.",
+      "timing": "Next station passes after 20:00",
+      "highlight": "stations"
+    },
+    {
+      "id": "step-acquire",
+      "step": "Acquire images",
+      "description": "Satellites image the planned areas over the next 24 hours.",
+      "timing": "Next day",
+      "highlight": "orbits"
+    },
+    {
+      "id": "step-downlink",
+      "step": "Downlink",
+      "description": "Data comes down following a fixed, first-come-first-served schedule.",
+      "timing": "Station passes",
+      "highlight": "beams"
+    },
+    {
+      "id": "step-process",
+      "step": "Process",
+      "description": "Raw data waits in processing queues before becoming a usable product.",
+      "timing": "Multi-day delays",
+      "highlight": "hq"
+    },
+    {
+      "id": "step-deliver",
+      "step": "Deliver",
+      "description": "The product is sent to the customer.",
+      "timing": "—",
+      "highlight": "hq"
+    }
+  ],
+  "painPoints": [
+    {
+      "id": "pain-urgent",
+      "problem": "Urgent requests (floods, fires, disasters)",
+      "consequence": "Frequently miss the next satellite pass",
+      "steps": ["step-cutoff", "step-plan"],
+      "highlight": "missedPasses",
+      "term": "orbital-constraints"
+    },
+    {
+      "id": "pain-downlink",
+      "problem": "Downlink allocation",
+      "consequence": "Capacity used on low-value images",
+      "steps": ["step-downlink"],
+      "highlight": "beams",
+      "term": "downlink"
+    },
+    {
+      "id": "pain-processing",
+      "problem": "Data processing",
+      "consequence": "Multi-day delays due to queues",
+      "steps": ["step-process"],
+      "highlight": "hq",
+      "term": "processing-backlog"
+    },
+    {
+      "id": "pain-planning",
+      "problem": "Mission planning",
+      "consequence": "Manual prioritisation limiting operational responsiveness",
+      "steps": ["step-plan"],
+      "highlight": "hq",
+      "term": "planning-cycle"
+    }
+  ]
+}

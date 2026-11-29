@@ -1,0 +1,27 @@
+import React, { useState } from 'react';
+import type { PortalData } from '../../server/service';
+import { ActionButton, Card, Heading, Meta, Metrics, RequestEditor, Status, Tabs, dateTime, day, time, type Act } from './shared';
+import { AreaMap } from './AreaMap';
+
+export function Customer({ data, selectedId, act, busy }: { data: PortalData; selectedId: string; act: Act; busy: boolean }) {
+  const [tab, setTab] = useState<'request' | 'orders' | 'products'>('request');
+  const active = selectedId === data.request.id;
+  const selected = data.orders.find(order => order.id === selectedId);
+  return <>
+    <Heading eyebrow="GREEK CIVIL PROTECTION / CUSTOMER SERVICES" title="Emergency acquisition request"><Status tone="warn">Emergency response</Status></Heading>
+    <Metrics values={[{ label: 'Request', value: data.request.id, note: 'Wildfire response · Attica' }, { label: 'Required delivery UTC', value: time(data.request.deadline), note: day(data.request.deadline) }, { label: 'Current status', value: data.status, note: 'Customer-visible progress' }]} />
+    <Tabs value={tab} onChange={setTab} tabs={[{ id: 'request', label: 'Request details' }, { id: 'orders', label: `My requests (${data.orders.length})` }, { id: 'products', label: `Available products (${data.products.length})` }]} />
+    {tab === 'request' && (!active ? <Card title={selected?.id ?? selectedId}><div className="padded">{selected ? <Meta values={[['Title', selected.title], ['Product', selected.product], ['Status', selected.status], ['Request received UTC', dateTime(selected.submittedAt, true)], ['Intake / mission approval UTC', 'Not recorded in this record'], ['Delivered UTC', dateTime(selected.deliveredAt, true)]]} /> : <p role="alert">This request is not available in your account.</p>}</div></Card> : <div className="two-col portal-grid">
+      <Card title={data.request.id} aside={<Status tone="blue">{data.status}</Status>}>
+        {['draft', 'needs-info'].includes(data.phase) ? <RequestEditor request={data.request} act={act} busy={busy} customer /> : <div className="padded"><Meta values={[['Title', data.request.title], ['Product', data.request.product], ['Area', data.aoi.name], ['Required coverage', `${data.request.minCoveragePct}%`], ['Maximum cloud', `${data.request.maxCloudPct}%`], ['Purpose', data.request.purpose]]} /></div>}
+        <div className="action-bar">{data.phase === 'draft' && <ActionButton act={act} action={{ action: 'submit' }} busy={busy}>Submit emergency request</ActionButton>}{data.phase === 'needs-info' && <ActionButton act={act} action={{ action: 'resubmit' }} busy={busy}>Send additional information</ActionButton>}</div>
+        <section className="customer-progress" aria-label="Request milestones"><p className="fine">Recorded milestones · all dates and times UTC. Intake acceptance is not mission approval.</p>{data.milestones.map(milestone => <div className={milestone.at ? 'done' : ''} key={milestone.id} data-milestone={milestone.id}><i /><span>{milestone.label}</span>{milestone.at ? <time dateTime={milestone.at}>{dateTime(milestone.at, true)} UTC</time> : <small>Pending</small>}</div>)}</section>
+        {data.status === 'New observation required' && <div className="warning-box">The first image was received but does not meet optical quality requirements. A replacement observation is required. Your original deadline remains unchanged.</div>}
+        {data.messages.length > 0 && <div className="padded"><h3>Service updates</h3>{data.messages.map((message, index) => <div className="message" key={index}><time dateTime={message.at}>{dateTime(message.at, true)} UTC</time><strong>{message.action}</strong><p>{message.message}</p></div>)}</div>}
+      </Card>
+      <div><Card title="Area of interest"><AreaMap bbox={data.aoi.bbox} perimeter={data.emergency.perimeter} /><Meta values={[['Region', data.aoi.name], ['Alert received UTC', time(data.emergency.detectedAt)], ['Wind', `${data.emergency.conditions.windSpeedKph} km/h`], ['Requested output', 'Analysis-ready optical impact assessment']]} /></Card><div className="info-strip">This product maps affected areas using optical imagery and a pre-event reference. It is not direct flame or thermal detection.</div></div>
+    </div>)}
+    {tab === 'orders' && <Card title="My acquisition requests"><div className="table-scroll"><table><thead><tr><th>Reference</th><th>Subject</th><th>Product</th><th>Deadline UTC</th><th>Status</th></tr></thead><tbody>{data.orders.map(order => <tr key={order.id}><td><a href={`#portal?request=${order.id}`} onClick={() => setTab('request')}>{order.id}</a></td><td>{order.title}</td><td>{order.product}</td><td>{time(order.deadline)}</td><td><Status>{order.status}</Status></td></tr>)}</tbody></table></div></Card>}
+    {tab === 'products' && <Card title="Products available to your account"><p className="fine padded">{data.imageAccess.note}</p><div className="table-scroll"><table><thead><tr><th>Product</th><th>Request</th><th>Published UTC</th><th>Delivery UTC</th><th>Access</th></tr></thead><tbody>{data.products.map(product => <tr key={product.id}><td><strong>{product.id}</strong><span className="cell-sub">{product.name}</span></td><td>{product.requestId}</td><td>{dateTime(product.publishedAt)}</td><td>{dateTime(product.deliveredAt)}</td><td><a className="btn" href={`/api/customer/products/${product.id}/manifest`}>Download product manifest</a></td></tr>)}</tbody></table></div></Card>}
+  </>;
+}

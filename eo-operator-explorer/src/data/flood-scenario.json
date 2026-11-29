@@ -1,0 +1,90 @@
+{
+  "title": "Urgent flood in Emilia-Romagna — how it goes today",
+  "requestId": "req-flood-emilia",
+  "processingDays": 3,
+  "processingNote": "Illustrative: raw data waits in the processing queue for several days.",
+  "steps": [
+    {
+      "id": "sc-1",
+      "actor": "Civil protection",
+      "title": "Urgent request",
+      "narrative": "Urgent request for the flooded area at 10:00, needed within 4 hours.",
+      "globeAction": "Fly to AOI, pulsing magenta ring, cloud cell over it",
+      "highlight": "request",
+      "computed": false
+    },
+    {
+      "id": "sc-2",
+      "actor": "Operator",
+      "title": "Screened and queued",
+      "narrative": "Request screened (export control, licences) and queued — today's plan is already frozen. Status: waiting for tomorrow's plan.",
+      "globeAction": "Status \"Waiting for tomorrow's plan\"",
+      "highlight": "request",
+      "computed": false
+    },
+    {
+      "id": "sc-3",
+      "actor": "The constellation",
+      "title": "Satellites fly by, untasked",
+      "narrative": "Satellites keep flying over the area but are not tasked. Each pass is a missed pass.",
+      "globeAction": "Each computed missed pass appears as it happens; counter \"Missed passes: N\"",
+      "highlight": "missedPass",
+      "computed": true
+    },
+    {
+      "id": "sc-4",
+      "actor": "Planners (16:00–20:00)",
+      "title": "Daily cycle, by hand",
+      "narrative": "Daily cycle: the 4 inputs are reconciled by hand; the flood competes with other requests, prioritised manually.",
+      "globeAction": "Puzzle diagram pulses",
+      "highlight": "puzzle",
+      "computed": false
+    },
+    {
+      "id": "sc-5",
+      "actor": "Ground station",
+      "title": "Plan uploaded",
+      "narrative": "New plan uploaded at the next station pass.",
+      "globeAction": "Uplink line station → satellite",
+      "highlight": "uplink",
+      "computed": true
+    },
+    {
+      "id": "sc-6",
+      "actor": "Satellite (computed)",
+      "title": "First planned radar access",
+      "narrative": "First planned radar access over the AOI — optical satellites are blocked by clouds.",
+      "globeAction": "Imaging cone satellite → AOI",
+      "highlight": "imaging",
+      "computed": true
+    },
+    {
+      "id": "sc-7",
+      "actor": "Downlink (computed)",
+      "title": "Waiting behind older images",
+      "narrative": "Data waits behind older standard images (FIFO) and comes down at a later pass.",
+      "globeAction": "Cyan beams first, then magenta beam",
+      "highlight": "beams",
+      "computed": true
+    },
+    {
+      "id": "sc-8",
+      "actor": "Processing",
+      "title": "Processing queue",
+      "narrative": "Data waits in the processing queue. Multi-day delays (scripted, illustrative).",
+      "globeAction": "\"Multi-day delays\" timer (scripted, illustrative)",
+      "highlight": "hq",
+      "computed": false
+    },
+    {
+      "id": "sc-9",
+      "actor": "Delivery",
+      "title": "Product delivered",
+      "narrative": "Product delivered.",
+      "globeAction": "Badge \"Delivered after X days — customer needed 4 h\"",
+      "highlight": "hq",
+      "computed": true
+    }
+  ],
+  "finalCard": "In the first 4 hours, satellites flew over the flooded area {n} times. None were used. The bottleneck is not the fleet — it is the way operations are planned."
+}

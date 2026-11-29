@@ -1,0 +1,10 @@
+[
+  { "id": "cc-emilia", "label": "Emilia-Romagna front", "lat": 44.5, "lng": 11.3, "radiusKm": 250 },
+  { "id": "cc-northsea", "label": "North Sea", "lat": 57.0, "lng": 3.0, "radiusKm": 400 },
+  { "id": "cc-amazon", "label": "Amazon basin", "lat": -3.0, "lng": -60.0, "radiusKm": 600 },
+  { "id": "cc-guinea", "label": "Gulf of Guinea", "lat": 3.0, "lng": 3.0, "radiusKm": 500 },
+  { "id": "cc-bengal", "label": "Bay of Bengal", "lat": 15.0, "lng": 88.0, "radiusKm": 550 },
+  { "id": "cc-seasia", "label": "Southeast Asia", "lat": 5.0, "lng": 108.0, "radiusKm": 600 },
+  { "id": "cc-nwpacific", "label": "Northwest Pacific", "lat": 30.0, "lng": 150.0, "radiusKm": 700 },
+  { "id": "cc-atlantic", "label": "North Atlantic", "lat": 48.0, "lng": -30.0, "radiusKm": 650 }
+]

@@ -11,7 +11,10 @@ Les données sont synthétiques. La couche réseau privée (Private Link, VNet, 
 | `services/infra` | APIM qui expose les API REST et les MCP (6 serveurs MCP, lecture seule sauf `submit_human_review`). | Repris du projet existant |
 | `foundry/` | Projet Foundry `meridian-agents` : 5 agents, Foundry IQ (MCP comme sources de connaissance), évaluations. | Repris du projet existant |
 | `rayfin/` | Application Rayfin : plan de contrôle des agents, approbation humaine. | Repris du projet existant |
-| Fabric | Eventstream, Lakehouse, rapports alimentés par la télémétrie (Log Analytics). | **À faire** : seules des références existent dans `foundry/` et `rayfin/`, pas de code de déploiement |
+| `mission-operations/` | Console Mission Operations : appelle les agents Foundry et envoie les événements à l'Eventstream Fabric (`MERIDIAN_FABRIC_EVENTSTREAM_SOURCE_URL`). | Repris, URL Fabric rendue configurable |
+| `fabric/` | Script de déploiement Fabric (espace de travail, Eventstream, Eventhouse, Lakehouse). Source Custom endpoint à ajouter à la main. | **Nouveau, non testé** |
+
+`scenarios/` et `eo-operator-explorer/` (sources partagées, sans application) sont requis par `mission-operations/`.
 
 ## Hors périmètre de la démo
 
@@ -28,4 +31,7 @@ Chaque dossier contient son propre README. Ordre prévu : `services/` (azd up) �
 ## Schémas
 
 Les schémas d'architecture cible (existant / nouveau / inclus dans l'accélérateur) sont dans `docs/` : `meridian_blog_architecture.html` et `meridian_azure_landing_zone.html`.
+
+
+
 

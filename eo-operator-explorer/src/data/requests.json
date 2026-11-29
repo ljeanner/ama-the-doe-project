@@ -1,0 +1,44 @@
+[
+  {
+    "id": "req-flood-emilia",
+    "title": "Flood – Emilia-Romagna, Italy",
+    "segment": "emergency",
+    "lat": 44.5,
+    "lng": 11.3,
+    "radiusKm": 60,
+    "urgency": "urgent",
+    "neededWithinHours": 4,
+    "receivedAtSimHour": 10
+  },
+  {
+    "id": "req-maritime-med",
+    "title": "Maritime surveillance – Central Mediterranean",
+    "segment": "defence",
+    "lat": 35.0,
+    "lng": 15.0,
+    "radiusKm": 150,
+    "urgency": "urgent",
+    "neededWithinHours": 4,
+    "receivedAtSimHour": 12
+  },
+  {
+    "id": "req-crop-andalusia",
+    "title": "Crop monitoring – Andalusia, Spain",
+    "segment": "agriculture",
+    "lat": 37.4,
+    "lng": -4.8,
+    "radiusKm": 120,
+    "urgency": "standard",
+    "receivedAtSimHour": 3
+  },
+  {
+    "id": "req-crop-po",
+    "title": "Crop monitoring – Po Valley, Italy",
+    "segment": "agriculture",
+    "lat": 45.1,
+    "lng": 9.8,
+    "radiusKm": 100,
+    "urgency": "standard",
+    "receivedAtSimHour": 17
+  }
+]

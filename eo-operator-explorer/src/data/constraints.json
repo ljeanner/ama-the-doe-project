@@ -1,0 +1,28 @@
+[
+  { "id": "reg-nis2", "regulation": "NIS2", "ensure": "Ground segment cybersecurity", "term": "nis2" },
+  { "id": "reg-gdpr", "regulation": "GDPR", "ensure": "Data protection", "term": "gdpr" },
+  {
+    "id": "reg-copernicus",
+    "regulation": "Copernicus policy",
+    "ensure": "Licence and usage-rights management",
+    "term": "copernicus-policy"
+  },
+  {
+    "id": "reg-licences",
+    "regulation": "Commercial licences",
+    "ensure": "Control of data distribution rights",
+    "term": "copernicus-policy"
+  },
+  {
+    "id": "reg-spaceact",
+    "regulation": "EU Space Act (proposed, from 2030)",
+    "ensure": "Stronger resilience, traceability and accountability",
+    "term": "eu-space-act"
+  },
+  {
+    "id": "reg-dualuse",
+    "regulation": "Dual-use export controls",
+    "ensure": "Screening of sensitive requests",
+    "term": "dual-use"
+  }
+]

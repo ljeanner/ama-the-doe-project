@@ -1,0 +1,43 @@
+[
+  {
+    "id": "hq-rome",
+    "type": "hq",
+    "name": "Headquarters & Mission Control",
+    "country": "Italy",
+    "lat": 41.9,
+    "lng": 12.5
+  },
+  {
+    "id": "gs-norway",
+    "type": "station",
+    "name": "Svalbard, Norway",
+    "country": "Norway",
+    "lat": 78.23,
+    "lng": 15.4,
+    "antennas": 2,
+    "elevationMaskDeg": 10,
+    "whyHere": "At 78°N, Svalbard provides frequent contact opportunities for polar-orbiting satellites."
+  },
+  {
+    "id": "gs-spain",
+    "type": "station",
+    "name": "Southern Europe Station (Maspalomas area)",
+    "country": "Spain",
+    "lat": 27.76,
+    "lng": -15.63,
+    "antennas": 1,
+    "elevationMaskDeg": 10,
+    "whyHere": "Covers southern Europe and the Atlantic, close to European customers."
+  },
+  {
+    "id": "gs-kenya",
+    "type": "station",
+    "name": "Equatorial Station (Malindi area)",
+    "country": "Kenya",
+    "lat": -2.99,
+    "lng": 40.19,
+    "antennas": 1,
+    "elevationMaskDeg": 10,
+    "whyHere": "Near the equator, it covers low latitudes and Africa; satellites pass less often than in the north."
+  }
+]

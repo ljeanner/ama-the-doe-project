@@ -1,0 +1,10 @@
+{
+  "name": "Italian Earth-observation operator",
+  "industry": "Aerospace (Earth & Space Observation)",
+  "headquarters": "Rome, Italy",
+  "operatingRegion": "Italy, with ground stations in Norway, Spain and Kenya",
+  "ecosystem": "ESA and Copernicus interfaces",
+  "regulatoryContext": "Proposed EU Space Act (application targeted from 2030), Copernicus data policy, GDPR, dual-use export controls, NIS2",
+  "fleet": "Constellation of 30 radar and optical satellites",
+  "customers": "Emergency agencies, agriculture sector, defence"
+}
