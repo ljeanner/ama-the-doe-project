@@ -1,0 +1,25 @@
+meta {
+  name: 06 - Verify the reservation
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/orbitplanner/records
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Ocp-Apim-Subscription-Key: {{apimKey}}
+}
+
+tests {
+  test("reservation is persisted and can be retrieved", function() {
+    const body = res.getBody();
+    expect(res.getStatus()).to.equal(200);
+    expect(body.simulated).to.equal(true);
+    expect(body.records.some(record => record.id === bru.getVar("reservationId"))).to.equal(true);
+  });
+}

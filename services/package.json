@@ -1,0 +1,20 @@
+{
+  "name": "agentic-earth-observation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js",
+    "test:api": "node --test tests/api.test.js",
+    "test:flow": "node --test tests/flow.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "pg": "^8.13.3",
+    "zod": "^4.6.7"
+  }
+}

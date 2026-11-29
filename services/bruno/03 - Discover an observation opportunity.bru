@@ -1,0 +1,27 @@
+meta {
+  name: 03 - Discover an observation opportunity
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/simulator/opportunities
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Ocp-Apim-Subscription-Key: {{apimKey}}
+}
+
+tests {
+  test("simulator returns an illustrative satellite and station", function() {
+    const body = res.getBody();
+    expect(res.getStatus()).to.equal(200);
+    expect(body.simulated).to.equal(true);
+    expect(body.opportunities).to.be.an("array").that.is.not.empty;
+    bru.setVar("satelliteId", body.opportunities[0].satelliteId);
+    bru.setVar("stationId", body.opportunities[0].stationId);
+  });
+}

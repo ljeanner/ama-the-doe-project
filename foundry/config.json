@@ -1,0 +1,137 @@
+{
+  "subscription_id": "c268e9e4-d5f8-4c82-bf63-19746f3957b9",
+  "resource_group": "rg-meridian-demo",
+  "location": "northeurope",
+  "foundry_location": "swedencentral",
+  "account_name": "aif-meridian-sc-7kofkzjakzdsq",
+  "project_name": "meridian-agents",
+  "interactive_agents": ["tasking-intake"],
+  "search_name": "srch-meridian-7kofkzjakzdsq",
+  "insights_name": "appi-meridian-agents",
+  "log_workspace_name": "log-meridian-7kofkzjakzdsq",
+  "model": {
+    "name": "gpt-5.4",
+    "version": "2026-03-05",
+    "deployment": "meridian-reasoning",
+    "sku": "DataZoneStandard",
+    "capacity": 10
+  },
+  "policy_name": "meridian-safety",
+  "judge_deployment": "meridian-reasoning",
+  "comparison_models": [
+    {
+      "name": "gpt-5.4-mini",
+      "version": "2026-03-17",
+      "deployment": "meridian-efficient",
+      "sku": "DataZoneStandard",
+      "capacity": 10
+    }
+  ],
+  "demo_instance_id": "meridian-demo",
+  "sharepoint_site": "https://m365cpi22331959.sharepoint.com/sites/Meridian",
+  "sharepoint_enabled": true,
+  "sharepoint_site_id": "83afed1f-be42-49b1-b287-62e553dfd5f6",
+  "apim_origin": "https://apim-meridian-7kofkzjakzdsq.azure-api.net",
+  "apim_service_name": "apim-meridian-7kofkzjakzdsq",
+  "apim_subscription_name": "meridian-mcp-demo",
+  "business_connections": [
+    {
+      "name": "meridian-crm-mcp",
+      "url": "https://apim-meridian-7kofkzjakzdsq.azure-api.net/mcp/crm/",
+      "agents": [],
+      "read_only_tools": [],
+      "approval_tools": []
+    },
+    {
+      "name": "meridian-simulator-mcp",
+      "url": "https://apim-meridian-7kofkzjakzdsq.azure-api.net/mcp/simulator/",
+      "agents": [],
+      "read_only_tools": [],
+      "approval_tools": []
+    },
+    {
+      "name": "meridian-orbitplanner-mcp",
+      "url": "https://apim-meridian-7kofkzjakzdsq.azure-api.net/mcp/orbitplanner/",
+      "agents": [],
+      "read_only_tools": [],
+      "approval_tools": []
+    },
+    {
+      "name": "meridian-groundlink-mcp",
+      "url": "https://apim-meridian-7kofkzjakzdsq.azure-api.net/mcp/groundlink/",
+      "agents": [],
+      "read_only_tools": [],
+      "approval_tools": []
+    },
+    {
+      "name": "meridian-geofactory-mcp",
+      "url": "https://apim-meridian-7kofkzjakzdsq.azure-api.net/mcp/geofactory/",
+      "agents": [],
+      "read_only_tools": [],
+      "approval_tools": []
+    },
+    {
+      "name": "meridian-missioncontrol-mcp",
+      "url": "https://apim-meridian-7kofkzjakzdsq.azure-api.net/mcp/missioncontrol/",
+      "agents": ["acquisition-planning"],
+      "read_only_tools": [],
+      "approval_tools": ["submit_human_review"]
+    }
+  ],
+  "iq_mcp_sources": [
+    {
+      "name": "meridian-crm",
+      "description": "Synthetic read-only customer reference snapshot. Call get_demo_customer_context with customerId from the query; list_demo_customers can resolve known IDs. Reference version/date are snapshot provenance, NOT contract validity. Every decision is review; contract/SLA/licence references are unverified, no export clearance or guaranteed delivery.",
+      "url": "https://apim-meridian-7kofkzjakzdsq.azure-api.net/mcp/crm/",
+      "connection_id": "meridian-crm-mcp",
+      "tools": ["list_demo_customers", "get_demo_customer_context"],
+      "read_only": true,
+      "agents": ["tasking-intake", "priority-negotiation", "product-delivery"]
+    },
+    {
+      "name": "meridian-opportunities",
+      "description": "Read-only illustrative opportunities and station metadata, NOT scientific orbit/weather calculations. Read only.",
+      "url": "https://apim-meridian-7kofkzjakzdsq.azure-api.net/mcp/simulator/",
+      "connection_id": "meridian-simulator-mcp",
+      "tools": ["list_ground_stations", "list_illustrative_opportunities"],
+      "read_only": true,
+      "agents": ["acquisition-planning", "downlink-processing"]
+    },
+    {
+      "name": "meridian-reservations",
+      "description": "Illustrative reservation records. For list_demo_reservations use instanceId meridian-demo and requestId from query when available. Not authoritative flight reservations.",
+      "url": "https://apim-meridian-7kofkzjakzdsq.azure-api.net/mcp/orbitplanner/",
+      "connection_id": "meridian-orbitplanner-mcp",
+      "tools": ["list_demo_reservations", "simulate_opportunity"],
+      "read_only": true,
+      "agents": ["acquisition-planning"]
+    },
+    {
+      "name": "meridian-transfers",
+      "description": "Read-only demonstration transfer records. Use instanceId meridian-demo and requestId from query if supplied. No station allocation or execution.",
+      "url": "https://apim-meridian-7kofkzjakzdsq.azure-api.net/mcp/groundlink/",
+      "connection_id": "meridian-groundlink-mcp",
+      "tools": ["list_demo_transfers"],
+      "read_only": true,
+      "agents": ["downlink-processing"]
+    },
+    {
+      "name": "meridian-products",
+      "description": "Read-only demonstration product records, not rasters, QA or change-detection results. Use instanceId meridian-demo and requestId from query if supplied.",
+      "url": "https://apim-meridian-7kofkzjakzdsq.azure-api.net/mcp/geofactory/",
+      "connection_id": "meridian-geofactory-mcp",
+      "tools": ["list_demo_products"],
+      "read_only": true,
+      "agents": ["product-delivery"]
+    },
+    {
+      "name": "meridian-reviews",
+      "description": "Read-only review submissions, NEVER flight approval evidence. Use instanceId meridian-demo and requestId from query if supplied.",
+      "url": "https://apim-meridian-7kofkzjakzdsq.azure-api.net/mcp/missioncontrol/",
+      "connection_id": "meridian-missioncontrol-mcp",
+      "tools": ["list_review_submissions"],
+      "read_only": true,
+      "agents": ["acquisition-planning"]
+    }
+  ]
+}

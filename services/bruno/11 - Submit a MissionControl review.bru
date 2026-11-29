@@ -1,0 +1,35 @@
+meta {
+  name: 11 - Submit a MissionControl review
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/missioncontrol/records
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Ocp-Apim-Subscription-Key: {{apimKey}}
+}
+
+body:json {
+  "requestId": "{{requestId}}",
+  "planId": "{{reservationId}}"
+}
+
+tests {
+  test("MissionControl submits a fictional plan for human review", function() {
+    const body = res.getBody();
+    expect(res.getStatus()).to.equal(201);
+    expect(body.simulated).to.equal(true);
+    expect(body.record.entity).to.equal("review");
+    expect(body.record.payload.requestId).to.equal(bru.getVar("requestId"));
+    expect(body.record.payload.planId).to.equal(bru.getVar("reservationId"));
+    expect(body.record.payload.status).to.equal("submitted-for-human-review");
+    bru.setVar("reviewId", body.record.id);
+  });
+}

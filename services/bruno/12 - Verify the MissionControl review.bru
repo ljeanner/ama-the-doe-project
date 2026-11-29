@@ -1,0 +1,25 @@
+meta {
+  name: 12 - Verify the MissionControl review
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/missioncontrol/records
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Ocp-Apim-Subscription-Key: {{apimKey}}
+}
+
+tests {
+  test("review is persisted and can be retrieved", function() {
+    const body = res.getBody();
+    expect(res.getStatus()).to.equal(200);
+    expect(body.simulated).to.equal(true);
+    expect(body.records.some(record => record.id === bru.getVar("reviewId"))).to.equal(true);
+  });
+}

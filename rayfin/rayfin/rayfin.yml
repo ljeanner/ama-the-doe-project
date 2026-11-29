@@ -1,0 +1,46 @@
+id: meridian-control
+name: meridian-control
+version: 1.0.0
+services:
+  auth:
+    enabled: true
+    fabric:
+      enabled: true
+      externalEntraExchange: true
+    password:
+      enabled: false
+    allowedRedirectUris:
+      - http://localhost:5173
+      - http://127.0.0.1:5173
+      - https://clean-briar-038b938aaa-westus3.webapp.fabricapps.net
+  data:
+    enabled: false
+    path: packages/data
+    buildCommand: npm run build
+  staticHosting:
+    enabled: true
+    path: packages/frontend
+    folder: dist
+    buildCommand: npm run build:fabric
+    indexDocument: index.html
+    assetAccess: protected
+    embedded:
+      only: false
+  functions:
+    enabled: false
+    auth:
+      type: application
+    path: packages/functions
+    buildCommand: npm run build
+  storage:
+    enabled: false
+connectors:
+  - name: meridiancontrollakehouse
+    type: fabric-sqlanalytics
+    config:
+      workspaceId: d7f44458-43a7-4a24-ae68-6d8f2403dd35
+      itemId: 79349c00-518a-40d2-a36a-0d7ca1e30de5
+    auth:
+      type: application
+    operations:
+      - name: read

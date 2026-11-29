@@ -1,0 +1,27 @@
+meta {
+  name: 14 - Read the OrbitPlanner OpenAPI contract
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/orbitplanner/openapi.json
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Ocp-Apim-Subscription-Key: {{apimKey}}
+}
+
+tests {
+  test("OrbitPlanner contract separates simulation from reservation creation", function() {
+    const body = res.getBody();
+    expect(res.getStatus()).to.equal(200);
+    expect(body.paths["/simulate"].post.operationId).to.equal("simulateOpportunity");
+    expect(body.paths["/simulate"].post.responses["200"].content["application/json"].schema
+      .properties.reservationCreated.enum).to.deep.equal([false]);
+    expect(body.paths["/records"].post.operationId).to.equal("createRecord");
+  });
+}

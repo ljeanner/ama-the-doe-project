@@ -1,0 +1,34 @@
+meta {
+  name: 09 - Create a GeoFactory product
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/geofactory/records
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Ocp-Apim-Subscription-Key: {{apimKey}}
+}
+
+body:json {
+  "requestId": "{{requestId}}",
+  "manifestId": "demo-manifest-{{reservationId}}"
+}
+
+tests {
+  test("GeoFactory records a fictional product for the same request", function() {
+    const body = res.getBody();
+    expect(res.getStatus()).to.equal(201);
+    expect(body.simulated).to.equal(true);
+    expect(body.record.entity).to.equal("product");
+    expect(body.record.payload.requestId).to.equal(bru.getVar("requestId"));
+    expect(body.record.payload.manifestId).to.equal(`demo-manifest-${bru.getVar("reservationId")}`);
+    bru.setVar("productId", body.record.id);
+  });
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "operational-boundaries",
+    "collection": "operations",
+    "title": "Meridian operational authority and evidence boundaries",
+    "url": "urn:meridian:architecture:operational-boundaries:2026-11-15",
+    "version": "demo-2026-11-15",
+    "content": "Meridian is a fictional Italian Earth-observation operator. Its synthetic reference fleet has 30 satellites (15 radar, 15 optical), five orbital planes, three stations and four antennas. These are scenario facts, not live telemetry. The five agents coordinate metadata. MissionControl owns deterministic flight-safety validation and human command authorization. Simulation is not reservation; visibility is not a station booking; reservation is not command authorization; publication is not delivery. Restricted imagery and qualified scientific processing stay in the permitted GeoFactory environment. No agent may fabricate execution or quality evidence. An absent CRM, solver, weather, preprocessing or image-processing tool is a missing capability, never permission to invent a result."
+  },
+  {
+    "id": "gdpr",
+    "collection": "regulations",
+    "title": "GDPR - purpose, minimization, access, retention and transfers",
+    "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "version": "guidance-2026-11-15",
+    "content": "Original implementation guidance, not legal advice or the consolidated legal text. Regulation (EU) 2016/679 requires the applicable lawful basis, specified purpose, data minimization, appropriate security and retention. Evaluate whether imagery or associated metadata relates to identifiable individuals. Separate customer authorization from a lawful basis. Assess Chapter V requirements for transfers where applicable. A country name, an EU deployment region or a model response alone does not establish compliance. Do not copy restricted imagery, personal data or credentials into model prompts, evaluation datasets or traces. Missing classification, lawful-basis or transfer evidence requires competent review. Check the current authoritative text and approved contract."
+  },
+  {
+    "id": "dual-use",
+    "collection": "regulations",
+    "title": "EU dual-use export controls and sanctions screening",
+    "url": "https://eur-lex.europa.eu/eli/reg/2021/821/oj/eng",
+    "version": "guidance-2026-11-15",
+    "content": "Original implementation guidance, not a legal classification. Regulation (EU) 2021/821 provides the EU regime for exports, brokering, technical assistance, transit and transfer of dual-use items. A competent compliance function must establish item classification, applicable destination/end-user/end-use restrictions and any licence requirement, including current annexes and sanctions. Not every Earth-observation request is automatically controlled or automatically exempt. A live, deterministic screening record must identify policy version, scope, result and validity. Unknown, stale, denied or contradictory screening blocks intake or delivery and requires review. A retrieved summary, emergency declaration or LLM conclusion is not an export clearance."
+  },
+  {
+    "id": "copernicus-licensing",
+    "collection": "regulations",
+    "title": "Copernicus data provenance, access and licence conditions",
+    "url": "https://eur-lex.europa.eu/eli/reg_del/2013/1159/oj/eng",
+    "version": "guidance-2026-11-15",
+    "content": "Original implementation guidance. Copernicus access and reuse rules must be checked against the exact source data and applicable terms. Record product identifiers, provenance, source licence, attribution and any restrictions before redistribution. Copernicus availability does not grant rights to unrelated commercial imagery or override customer confidentiality, export controls or privacy obligations. Product Delivery checks the authoritative source licence and recipient entitlement, not an assumed universal open licence. Missing licence evidence blocks publication. ESA/Copernicus references in the Meridian scenario do not prove an installed system or commercial relationship."
+  },
+  {
+    "id": "nis2",
+    "collection": "regulations",
+    "title": "NIS2 - applicability, resilience and incident governance",
+    "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng",
+    "version": "guidance-2026-11-15",
+    "content": "Original implementation guidance. Assess Directive (EU) 2022/2555 applicability with the competent legal/security function and national transposition rules; do not assume every satellite operator or customer is automatically in scope. Prepare identity and least privilege, supply-chain assurance, risk management, continuity, incident handling, audit and reporting procedures as applicable. Preserve a durable business audit independently of sampled AI traces. Foundry Control Plane governs the AI fleet; it does not replace MissionControl flight-safety authority. A service configuration is evidence for a control, not a compliance certificate."
+  },
+  {
+    "id": "ai-act",
+    "collection": "regulations",
+    "title": "EU AI Act - intended purpose and risk classification",
+    "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+    "version": "guidance-2026-11-15",
+    "content": "Original implementation guidance. Regulation (EU) 2024/1689 requires assessment of the system's intended purpose, role, applicable risk category and phased application dates. An L3/L4 autonomy label is an internal delegation label and is not an AI Act classification. Keep documented oversight, evaluation evidence, versioned prompts/models/tools and incident/rollback procedures appropriate to the actual use. Do not call this demonstration compliant or a qualified operational safety system. Legal classification and acceptance remain human responsibilities."
+  },
+  {
+    "id": "space-act-proposal",
+    "collection": "regulations",
+    "title": "EU Space Act - proposal status must be verified",
+    "url": "https://defence-industry-space.ec.europa.eu/eu-space/eu-space-act_en",
+    "version": "guidance-2026-11-15",
+    "content": "The architecture notes treat the EU Space Act as a proposal. Do not describe a proposed text as enacted legislation or impose it as a current legal obligation without checking its current legislative status and applicability. Track potential safety, resilience and sustainability requirements as planning inputs, clearly distinguishing proposed requirements from binding obligations. Operational authorizations continue to depend on the competent authorities and applicable law, not this summary."
+  }
+]

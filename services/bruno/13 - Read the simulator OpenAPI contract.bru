@@ -1,0 +1,26 @@
+meta {
+  name: 13 - Read the simulator OpenAPI contract
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/simulator/openapi.json
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Ocp-Apim-Subscription-Key: {{apimKey}}
+}
+
+tests {
+  test("simulator contract describes station and opportunity responses", function() {
+    const body = res.getBody();
+    expect(res.getStatus()).to.equal(200);
+    expect(body.paths["/stations"].get.operationId).to.equal("listStations");
+    expect(body.paths["/opportunities"].get.operationId).to.equal("listOpportunities");
+    expect(body.components.securitySchemes.apimSubscriptionKey.name).to.equal("Ocp-Apim-Subscription-Key");
+  });
+}

@@ -1,0 +1,26 @@
+meta {
+  name: 16 - Read the GeoFactory OpenAPI contract
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/geofactory/openapi.json
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Ocp-Apim-Subscription-Key: {{apimKey}}
+}
+
+tests {
+  test("GeoFactory contract describes product creation", function() {
+    const body = res.getBody();
+    expect(res.getStatus()).to.equal(200);
+    expect(body.paths["/records"].post.operationId).to.equal("createRecord");
+    expect(body.paths["/records"].post.requestBody.content["application/json"].schema.required)
+      .to.deep.equal(["requestId", "manifestId"]);
+  });
+}

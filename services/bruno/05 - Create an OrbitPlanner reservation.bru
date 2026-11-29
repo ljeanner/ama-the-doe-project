@@ -1,0 +1,34 @@
+meta {
+  name: 05 - Create an OrbitPlanner reservation
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/orbitplanner/records
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Ocp-Apim-Subscription-Key: {{apimKey}}
+}
+
+body:json {
+  "requestId": "{{requestId}}",
+  "satelliteId": "{{satelliteId}}"
+}
+
+tests {
+  test("OrbitPlanner records a fictional reservation", function() {
+    const body = res.getBody();
+    expect(res.getStatus()).to.equal(201);
+    expect(body.simulated).to.equal(true);
+    expect(body.record.entity).to.equal("reservation");
+    expect(body.record.payload.requestId).to.equal(bru.getVar("requestId"));
+    expect(body.record.payload.satelliteId).to.equal(bru.getVar("satelliteId"));
+    bru.setVar("reservationId", body.record.id);
+  });
+}

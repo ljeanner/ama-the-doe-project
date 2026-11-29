@@ -1,0 +1,28 @@
+meta {
+  name: 17 - Read the MissionControl OpenAPI contract
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{baseUrl}}/missioncontrol/openapi.json
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Ocp-Apim-Subscription-Key: {{apimKey}}
+}
+
+tests {
+  test("MissionControl contract describes human review submission", function() {
+    const body = res.getBody();
+    expect(res.getStatus()).to.equal(200);
+    expect(body.paths["/records"].post.operationId).to.equal("createRecord");
+    expect(body.paths["/records"].post.requestBody.content["application/json"].schema.required)
+      .to.deep.equal(["requestId", "planId"]);
+    expect(body.components.schemas.RecordPayload.properties.status.enum)
+      .to.deep.equal(["submitted-for-human-review"]);
+  });
+}

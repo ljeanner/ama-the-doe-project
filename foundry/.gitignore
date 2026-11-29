@@ -1,0 +1,7 @@
+.venv/
+.venv-sdk/
+.sdk-packages/
+__pycache__/
+*.egg-info/
+.env
+artifacts/

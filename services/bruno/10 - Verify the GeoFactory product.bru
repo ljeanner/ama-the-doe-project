@@ -1,0 +1,25 @@
+meta {
+  name: 10 - Verify the GeoFactory product
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/geofactory/records
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Ocp-Apim-Subscription-Key: {{apimKey}}
+}
+
+tests {
+  test("product is persisted and can be retrieved", function() {
+    const body = res.getBody();
+    expect(res.getStatus()).to.equal(200);
+    expect(body.simulated).to.equal(true);
+    expect(body.records.some(record => record.id === bru.getVar("productId"))).to.equal(true);
+  });
+}

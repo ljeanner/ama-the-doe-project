@@ -1,0 +1,17 @@
+meta {
+  name: 01 - APIM requires a subscription key
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/simulator/stations
+  body: none
+  auth: none
+}
+
+tests {
+  test("APIM rejects requests without a subscription key", function() {
+    expect(res.getStatus()).to.equal(401);
+  });
+}

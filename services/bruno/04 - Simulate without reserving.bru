@@ -1,0 +1,32 @@
+meta {
+  name: 04 - Simulate without reserving
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/orbitplanner/simulate
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  Ocp-Apim-Subscription-Key: {{apimKey}}
+}
+
+body:json {
+  "requestId": "{{requestId}}"
+}
+
+tests {
+  test("OrbitPlanner returns the opportunity without creating a reservation", function() {
+    const body = res.getBody();
+    expect(res.getStatus()).to.equal(200);
+    expect(body.simulated).to.equal(true);
+    expect(body.requestId).to.equal(bru.getVar("requestId"));
+    expect(body.reservationCreated).to.equal(false);
+    expect(body.opportunities[0].satelliteId).to.equal(bru.getVar("satelliteId"));
+  });
+}

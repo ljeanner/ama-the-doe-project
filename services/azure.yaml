@@ -1,0 +1,36 @@
+name: agentic-earth-observation
+metadata:
+  template: agentic-earth-observation@0.1.0
+infra:
+  provider: bicep
+services:
+  orbitplanner:
+    project: .
+    language: docker
+    host: containerapp
+    docker:
+      remoteBuild: true
+  groundlink:
+    project: .
+    language: docker
+    host: containerapp
+    docker:
+      remoteBuild: true
+  geofactory:
+    project: .
+    language: docker
+    host: containerapp
+    docker:
+      remoteBuild: true
+  missioncontrol:
+    project: .
+    language: docker
+    host: containerapp
+    docker:
+      remoteBuild: true
+  simulator:
+    project: .
+    language: docker
+    host: containerapp
+    docker:
+      remoteBuild: true

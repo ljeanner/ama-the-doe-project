@@ -1,0 +1,27 @@
+meta {
+  name: 02 - Discover ground stations
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/simulator/stations
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Ocp-Apim-Subscription-Key: {{apimKey}}
+}
+
+tests {
+  test("simulator returns fictional stations and starts a demo request", function() {
+    const body = res.getBody();
+    expect(res.getStatus()).to.equal(200);
+    expect(body.simulated).to.equal(true);
+    expect(body.stations).to.be.an("array").that.is.not.empty;
+    bru.setVar("stationId", body.stations[0].id);
+    bru.setVar("requestId", `AR-${Date.now()}`);
+  });
+}

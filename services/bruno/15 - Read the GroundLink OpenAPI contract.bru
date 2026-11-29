@@ -1,0 +1,26 @@
+meta {
+  name: 15 - Read the GroundLink OpenAPI contract
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{baseUrl}}/groundlink/openapi.json
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Ocp-Apim-Subscription-Key: {{apimKey}}
+}
+
+tests {
+  test("GroundLink contract describes transfer creation", function() {
+    const body = res.getBody();
+    expect(res.getStatus()).to.equal(200);
+    expect(body.paths["/records"].post.operationId).to.equal("createRecord");
+    expect(body.paths["/records"].post.requestBody.content["application/json"].schema.required)
+      .to.deep.equal(["requestId", "stationId"]);
+  });
+}

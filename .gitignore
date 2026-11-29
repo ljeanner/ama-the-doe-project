@@ -1,0 +1,11 @@
+node_modules/
+.azure/
+.env
+.env.*
+__pycache__/
+.venv/
+dist/
+.runtime/
+test-results/
+artifacts/
+.sdk-packages/

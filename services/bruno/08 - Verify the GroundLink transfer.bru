@@ -1,0 +1,25 @@
+meta {
+  name: 08 - Verify the GroundLink transfer
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/groundlink/records
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Ocp-Apim-Subscription-Key: {{apimKey}}
+}
+
+tests {
+  test("transfer is persisted and can be retrieved", function() {
+    const body = res.getBody();
+    expect(res.getStatus()).to.equal(200);
+    expect(body.simulated).to.equal(true);
+    expect(body.records.some(record => record.id === bru.getVar("transferId"))).to.equal(true);
+  });
+}
