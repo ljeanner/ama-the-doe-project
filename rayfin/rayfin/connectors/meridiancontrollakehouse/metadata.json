@@ -8,7 +8,7 @@
       "schemaName": "dbo",
       "tables": [
         {
-          "tableName": "meridian_events",
+          "tableName": "events",
           "columns": [
             {
               "columnName": "correlationId",

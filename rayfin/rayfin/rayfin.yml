@@ -13,6 +13,9 @@ services:
       - http://localhost:5173
       - http://127.0.0.1:5173
       - https://clean-briar-038b938aaa-westus3.webapp.fabricapps.net
+      - http://localhost:5174
+      - http://127.0.0.1:5174
+      - https://hefty-horn-61e7f81a07-westus3.webapp.fabricapps.net
   data:
     enabled: false
     path: packages/data
@@ -38,8 +41,8 @@ connectors:
   - name: meridiancontrollakehouse
     type: fabric-sqlanalytics
     config:
-      workspaceId: d7f44458-43a7-4a24-ae68-6d8f2403dd35
-      itemId: 79349c00-518a-40d2-a36a-0d7ca1e30de5
+      workspaceId: e73d4654-6129-4a65-a6b5-a2186ab6e8a0
+      itemId: dfb4efa0-45d3-4a54-8279-95ead295d797
     auth:
       type: application
     operations:

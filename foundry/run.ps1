@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true, Position = 0)]
-    [ValidateSet('infrastructure', 'model', 'connections', 'knowledge', 'seed-sharepoint', 'agents', 'verify', 'evaluate', 'grade', 'compare', 'verify-sources', 'verify-correlation')]
+    [ValidateSet('infrastructure', 'model', 'connections', 'knowledge', 'seed-sharepoint', 'agents', 'verify', 'evaluate', 'grade', 'compare', 'verify-sources', 'verify-correlation', 'agent-eval')]
     [string] $Command,
     [string[]] $Case,
     [guid] $Run

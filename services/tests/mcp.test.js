@@ -16,7 +16,7 @@ async function connect(app, t, path = '/mcp', headers = {}) {
 }
 
 for (const [role, names] of Object.entries({
-  simulator: ['list_ground_stations', 'list_illustrative_opportunities'],
+  simulator: ['list_ground_stations', 'list_illustrative_opportunities', 'list_satellites', 'list_candidate_windows', 'list_station_contacts', 'get_product_quality'],
   orbitplanner: ['list_demo_reservations', 'simulate_opportunity'],
   groundlink: ['list_demo_transfers'],
   geofactory: ['list_demo_products'],
@@ -38,6 +38,9 @@ for (const [role, names] of Object.entries({
     if (role === 'simulator') {
       const result = await client.callTool({ name: 'list_ground_stations', arguments: {} });
       assert.equal(result.structuredContent.stations.length, 3);
+      const windows = await client.callTool({ name: 'list_candidate_windows', arguments: { requestId: 'AR-EVAL-103' } });
+      assert.notEqual(windows.isError, true);
+      assert.match(JSON.stringify(windows.structuredContent), /SAR-07/);
     } else {
       const name = names.find(value => value.startsWith('list_'));
       const missing = await client.callTool({ name, arguments: {} });
@@ -93,7 +96,7 @@ test('CRM exposes only sourced customer references and never grants unknown righ
   assert.equal((await fetch(`${app.url}/mcp/crm/`, { method: 'POST' })).status, 401);
   const client = await connect(app, t, '/mcp/crm/');
   const tools = (await client.listTools()).tools;
-  assert.deepEqual(tools.map(tool => tool.name).sort(), ['get_demo_customer_context', 'list_demo_customers']);
+  assert.deepEqual(tools.map(tool => tool.name).sort(), ['get_customer_authorizations', 'get_demo_customer_context', 'get_request_details', 'list_demo_customers', 'list_pending_requests']);
   for (const tool of tools) {
     assert.equal(tool.annotations.readOnlyHint, true);
     assert.equal(tool.annotations.idempotentHint, true);

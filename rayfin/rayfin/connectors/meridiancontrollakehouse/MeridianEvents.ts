@@ -3,7 +3,7 @@ import { Source } from '@microsoft/rayfin-connectors';
 
 @role('authenticated', ['read'])
 @entity()
-export class MeridianEvents extends Source({ schema: 'dbo', table: 'meridian_events', primaryKey: [] }) {
+export class MeridianEvents extends Source({ schema: 'dbo', table: 'events', primaryKey: [] }) {
   @text({ optional: true, max: 8000 }) correlationId?: string;
   @text({ optional: true, max: 8000 }) instanceId?: string;
   @text({ optional: true, max: 8000 }) simulated?: string;

@@ -108,10 +108,7 @@ class InvocationTests(unittest.TestCase):
                 envelope, credential,
             )
         arguments = client.responses.create.call_args.kwargs
-        self.assertEqual(arguments["tool_choice"], {
-            "type": "mcp", "server_label": "foundry-iq",
-            "name": "knowledge_base_retrieve",
-        })
+        self.assertEqual(arguments["tool_choice"], {"type": "mcp", "server_label": "foundry-iq"})
         self.assertFalse(arguments["store"])
         self.assertEqual(arguments["extra_body"]["structured_inputs"]["search_auth_token"], "memory-only")
         self.assertNotIn("structured_inputs", result)

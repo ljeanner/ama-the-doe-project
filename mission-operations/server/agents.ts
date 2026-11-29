@@ -1,5 +1,6 @@
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import type { FabricSync } from './fabric-sync.js';
@@ -28,7 +29,8 @@ type AgentResponse = z.infer<typeof response>;
 type Input = AgentRequest & { schemaVersion: 1; customerId: string; instanceId: string; correlationId: string };
 type Runner = (input: Input) => Promise<AgentResponse>;
 
-const python = 'C:\\Program Files\\Microsoft SDKs\\Azure\\CLI2\\python.exe';
+const venvPython = fileURLToPath(new URL('../../foundry/.venv/Scripts/python.exe', import.meta.url));
+const python = process.env.MERIDIAN_FOUNDRY_PYTHON ?? (existsSync(venvPython) ? venvPython : 'C:\\Program Files\\Microsoft SDKs\\Azure\\CLI2\\python.exe');
 const script = fileURLToPath(new URL('../../foundry/invoke_agent.py', import.meta.url));
 
 export async function runFoundryBridge(input: Input): Promise<AgentResponse> {

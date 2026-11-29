@@ -264,10 +264,7 @@ def invoke(
         with project.get_openai_client(max_retries=0, timeout=150) as client:
             response = client.responses.create(
                 input=prompt, max_output_tokens=3500, max_tool_calls=2,
-                tool_choice={
-                    "type": "mcp", "server_label": "foundry-iq",
-                    "name": "knowledge_base_retrieve",
-                },
+                tool_choice={"type": "mcp", "server_label": "foundry-iq"},
                 store=False, extra_body=body,
             )
         envelope["responseId"] = response.id

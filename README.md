@@ -1,37 +1,56 @@
 # ama-the-doe-project
 
-Accélérateur de démo Meridian : une version simplifiée de l'architecture cible, déployable sur Azure.
-Les données sont synthétiques. La couche réseau privée (Private Link, VNet, Front Door, Firewall) est volontairement hors périmètre ; le périmètre fonctionnel est le même que celui de l'architecture cible.
+A simplified, deployable demo of Meridian's target architecture: an Earth-observation operator whose existing applications are extended with autonomous agents (Microsoft Foundry), data in Microsoft Fabric, and humans in control.
 
-## Contenu
+All data is synthetic. The functional scope matches the target architecture; the infrastructure is deliberately reduced (see [Out of scope](#out-of-scope)).
 
-| Dossier | Rôle | État |
-| --- | --- | --- |
-| `services/` | Faux services : API qui simulent les systèmes du client (CRM, simulator, OrbitPlanner, GroundLink, GeoFactory, MissionControl) sur Azure Container Apps, déployés avec `azd` (`infra/`, `azure.yaml`) ; contrats MCP dans `docs/`, collection `bruno/`. | Repris du projet existant |
-| `services/infra` | APIM qui expose les API REST et les MCP (6 serveurs MCP, lecture seule sauf `submit_human_review`). | Repris du projet existant |
-| `foundry/` | Projet Foundry `meridian-agents` : 5 agents, Foundry IQ (MCP comme sources de connaissance), évaluations. | Repris du projet existant |
-| `rayfin/` | Application Rayfin : plan de contrôle des agents, approbation humaine. | Repris du projet existant |
-| `mission-operations/` | Console Mission Operations : appelle les agents Foundry et envoie les événements à l'Eventstream Fabric (`MERIDIAN_FABRIC_EVENTSTREAM_SOURCE_URL`). | Repris, URL Fabric rendue configurable |
-| `fabric/` | Script de déploiement Fabric (espace de travail, Eventstream, Eventhouse, Lakehouse). Source Custom endpoint à ajouter à la main. | **Nouveau, non testé** |
+## Target architecture
 
-`scenarios/` et `eo-operator-explorer/` (sources partagées, sans application) sont requis par `mission-operations/`.
+The two diagrams below show the target. In the first one, the blocks marked **In the GitHub accelerator (demo)** are what this repository deploys.
 
-## Hors périmètre de la démo
+**Overview: from an urgent request to a delivered image** ([interactive HTML](docs/meridian_blog_architecture.html))
 
-Export Control, Teams / Microsoft 365, Agent 365, bases PostgreSQL dédiées par service, Fabric IQ, Activator, réseau privé.
+![Meridian agentic architecture overview](docs/meridian_blog_architecture.png)
 
-## Régions
+**Azure landing zone** ([interactive HTML](docs/meridian_azure_landing_zone.html), shown here in four slices)
 
-Foundry en Sweden Central (l'Agent Service n'est pas disponible en North Europe) ; applications, AI Search, Log Analytics en North Europe.
+![Landing zone, part 1](docs/meridian_azure_landing_zone_1.png)
+![Landing zone, part 2](docs/meridian_azure_landing_zone_2.png)
+![Landing zone, part 3](docs/meridian_azure_landing_zone_3.png)
+![Landing zone, part 4](docs/meridian_azure_landing_zone_4.png)
 
-## Démarrage
+## What this repository deploys
 
-Chaque dossier contient son propre README. Ordre prévu : `services/` (azd up) → `foundry/` → `rayfin/` → Fabric.
+| Folder | Role |
+| --- | --- |
+| `services/` | Mock customer systems (CRM, simulator, OrbitPlanner, GroundLink, GeoFactory, MissionControl) on Azure Container Apps, deployed with `azd`. Four of them are backed by PostgreSQL. API Management exposes them as REST APIs and as six read-only MCP servers (the only write is `submit_human_review`). MCP contracts are in `docs/`, a Bruno collection is in `bruno/`. |
+| `foundry/` | Foundry project `meridian-agents`: five agents, Foundry IQ (MCP servers as knowledge sources), evaluations and the agent evaluation dataset. |
+| `rayfin/` | Rayfin app on Fabric: the control plane that follows a request end to end and records human approvals. |
+| `mission-operations/` | Mission Operations console: calls the Foundry agents and sends events to the Fabric Eventstream (`MERIDIAN_FABRIC_EVENTSTREAM_SOURCE_URL`). |
+| `fabric/` | Fabric deployment script (workspace, Eventstream, Eventhouse, Lakehouse). The Custom endpoint source must be added by hand. |
 
-## Schémas
+`scenarios/` and `eo-operator-explorer/` are shared sources required by `mission-operations/`.
 
-Les schémas d'architecture cible (existant / nouveau / inclus dans l'accélérateur) sont dans `docs/` : `meridian_blog_architecture.html` et `meridian_azure_landing_zone.html`.
+## Out of scope
 
+The demo reproduces the functional flow, not the production landing zone.
 
+| Target architecture | In this demo |
+| --- | --- |
+| Private network: hub VNet, Private Link, Azure Firewall, Front Door + WAF, private DNS | Not deployed. All endpoints are public and protected by keys or Entra ID. |
+| Critical applications in a private cloud, exposed through an APIM self-hosted gateway | Not deployed. The mock services run on Container Apps behind a single APIM instance. |
+| Customer portal and External ID | Not deployed. |
+| One PostgreSQL server per microservice | One shared PostgreSQL Flexible Server, with one database per service. |
+| Export Control service and its screening verdicts | Not deployed. |
+| Microsoft Teams, Microsoft 365 Copilot, Agent 365 | Not deployed. The Mission Orchestrator is reached from the console only. |
+| Fabric IQ ontology, Activator, semantic models and Power BI | Not deployed. Fabric holds the Eventstream, Eventhouse, Lakehouse and the Rayfin app. |
+| Dynamics 365 CRM and Dataverse | Replaced by a mock CRM service. |
+| Multi-subscription landing zone, governance and Defender | Single resource group. |
 
+## Regions
 
+Foundry runs in Sweden Central (the Agent Service is not available in North Europe). Applications, AI Search and Log Analytics run in North Europe.
+
+## Getting started
+
+Each folder has its own README. Deployment order: `services/` (`azd up`), then `foundry/`, then `rayfin/`, then Fabric.

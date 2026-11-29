@@ -17,7 +17,7 @@ LOGGER = logging.getLogger(__name__)
 def main() -> None:
     """Provision the selected, dedicated Azure resources and persist a secret-free receipt."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("infrastructure", "model", "connections", "knowledge", "seed-sharepoint", "agents", "verify", "evaluate", "grade", "compare", "verify-sources", "verify-correlation"))
+    parser.add_argument("command", choices=("infrastructure", "model", "connections", "knowledge", "seed-sharepoint", "agents", "verify", "evaluate", "grade", "compare", "verify-sources", "verify-correlation", "agent-eval"))
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--case", action="append", dest="case_ids", help="Run only a named synthetic evaluation case.")
     parser.add_argument("--run", type=uuid.UUID, help="Immutable evaluation run UUID for grading or correlation verification.")
@@ -57,6 +57,9 @@ def main() -> None:
         record_path = artifacts / "evaluations" / f"{args.run}.json" if args.run else artifacts / "evaluation.json"
         records = json.loads(record_path.read_text(encoding="utf-8"))
         grade_records(credential, config, artifacts, records)
+    elif args.command == "agent-eval":
+        from .agent_eval import agent_eval
+        agent_eval(credential, config, args.root, case_ids=args.case_ids)
     elif args.command == "compare":
         from .comparison import compare_models
         compare_models(api, config, args.root, case_ids=args.case_ids)
