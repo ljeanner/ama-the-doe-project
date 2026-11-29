@@ -360,7 +360,19 @@ resource mcpProductPolicy 'Microsoft.ApiManagement/service/products/policies@202
   name: 'policy'
   properties: {
     format: 'rawxml'
-    value: starterProductPolicy.properties.value
+    // Agent evaluations issue many MCP calls; the starter quota (1000/week) was exhausted and Foundry saw tool_user_error.
+    value: '''
+      <policies>
+        <inbound>
+          <base />
+          <rate-limit calls="300" renewal-period="60" />
+          <quota calls="200000" renewal-period="604800" />
+        </inbound>
+        <backend><base /></backend>
+        <outbound><base /></outbound>
+        <on-error><base /></on-error>
+      </policies>
+      '''
   }
 }
 

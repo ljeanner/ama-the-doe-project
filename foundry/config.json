@@ -40,15 +40,15 @@
     {
       "name": "meridian-crm-mcp",
       "url": "https://apim-meridian-bpz7w37weprgs.azure-api.net/mcp/crm/",
-      "agents": [],
-      "read_only_tools": [],
+      "agents": ["tasking-intake", "priority-negotiation", "product-delivery"],
+      "read_only_tools": ["get_demo_customer_context", "get_customer_authorizations", "get_request_details"],
       "approval_tools": []
     },
     {
       "name": "meridian-simulator-mcp",
       "url": "https://apim-meridian-bpz7w37weprgs.azure-api.net/mcp/simulator/",
-      "agents": [],
-      "read_only_tools": [],
+      "agents": ["acquisition-planning", "downlink-processing", "product-delivery"],
+      "read_only_tools": ["list_candidate_windows", "list_satellites", "list_station_contacts", "get_product_quality"],
       "approval_tools": []
     },
     {
@@ -106,7 +106,7 @@
     },
     {
       "name": "meridian-opportunities",
-      "description": "Read-only illustrative opportunities and station metadata, NOT scientific orbit/weather calculations. Read only.",
+      "description": "Read-only synthetic satellites, ground stations and candidate acquisition windows. For acquisition planning, ALWAYS call list_candidate_windows with the requestId from the query (it returns every satellite/window for that request with cloud forecast, battery and storage constraints) and list_satellites for spacecraft state. list_illustrative_opportunities is only generic background: never use it to choose a satellite. Not scientific orbit/weather calculations.",
       "url": "https://apim-meridian-bpz7w37weprgs.azure-api.net/mcp/simulator/",
       "connection_id": "meridian-simulator-mcp",
       "tools": [
@@ -124,7 +124,7 @@
     },
     {
       "name": "meridian-quality",
-      "description": "Read-only synthetic quality-assurance report of a product: geolocation error against its limit, status and entitled recipients. Call get_product_quality with the productId from the query.",
+      "description": "Read-only synthetic quality-assurance report of a product: geolocation error against its limit, status and entitled recipients. ALWAYS call get_product_quality with the productId from the query (for example PRD-105) before any delivery decision. The report is the only source of QA acceptance and recipients.",
       "url": "https://apim-meridian-bpz7w37weprgs.azure-api.net/mcp/simulator/",
       "connection_id": "meridian-simulator-mcp",
       "tools": [

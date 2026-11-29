@@ -132,8 +132,13 @@ def provision_knowledge(api: AzureApi, config: dict[str, Any], root: Path) -> li
                 },
             }],
             "outputMode": "extractiveData",
-            "retrievalReasoningEffort": {"kind": "low"},
+            "retrievalReasoningEffort": {"kind": "medium"},
             "retrievalInstructions": (
+                "When the query names a read-only tool (list_candidate_windows, list_satellites, "
+                "get_product_quality, get_demo_customer_context, get_customer_authorizations, "
+                "get_request_details, list_station_contacts), you MUST run exactly that tool on its source, "
+                "passing the requestId, productId or customerId found in the query, and return its raw "
+                "result. Do not substitute regulations or procedures for an operational read. "
                 "Use operations for authority boundaries; regulations for legal guidance; "
                 "procedures for synthetic, unapproved SharePoint demonstration procedures; CRM sources only for facts "
                 "actually returned. If a customerId such as CUST-GR-CIVPROT is present and the CRM "
