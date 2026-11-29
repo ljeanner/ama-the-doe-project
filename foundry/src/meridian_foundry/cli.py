@@ -20,6 +20,7 @@ def main() -> None:
     parser.add_argument("command", choices=("infrastructure", "model", "connections", "knowledge", "seed-sharepoint", "agents", "verify", "evaluate", "grade", "compare", "verify-sources", "verify-correlation", "agent-eval"))
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--case", action="append", dest="case_ids", help="Run only a named synthetic evaluation case.")
+    parser.add_argument("--chain", action="store_true", help="agent-eval: run the five nominal cases as one chain with a shared correlation_id.")
     parser.add_argument("--run", type=uuid.UUID, help="Immutable evaluation run UUID for grading or correlation verification.")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -59,7 +60,7 @@ def main() -> None:
         grade_records(credential, config, artifacts, records)
     elif args.command == "agent-eval":
         from .agent_eval import agent_eval
-        agent_eval(credential, config, args.root, case_ids=args.case_ids)
+        agent_eval(credential, config, args.root, case_ids=args.case_ids, chain=args.chain)
     elif args.command == "compare":
         from .comparison import compare_models
         compare_models(api, config, args.root, case_ids=args.case_ids)

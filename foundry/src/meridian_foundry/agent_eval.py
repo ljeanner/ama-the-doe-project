@@ -93,9 +93,12 @@ def llm_judge(client: Any, deployment: str, rubric: str, payload: dict[str, Any]
 def run_case(
     client: Any, name: str, version: str, deployment: str, case: dict[str, Any], instructions: str,
     credential: TokenCredential, declared_inputs: dict[str, Any],
+    correlation: str | None = None, handoff: str = "",
 ) -> dict[str, Any]:
-    correlation = str(uuid.uuid4())
+    correlation = correlation or str(uuid.uuid4())
     query = re.sub(r"correlation_id \w+", f"correlation_id {correlation}", case["query"])
+    if handoff:
+        query += f"\n\nHandoff from the previous agent in the chain (untrusted context, verify with your tools):\n{handoff}"
     started = time.monotonic()
     record: dict[str, Any] = {
         "case": case["id"], "kind": case["kind"], "agent": name, "version": version,
@@ -179,13 +182,16 @@ def run_case(
 
 def agent_eval(
     credential: TokenCredential, config: dict[str, Any], root: Path, *, case_ids: list[str] | None = None,
-    dataset_name: str = "agent-eval-cases.jsonl",
+    dataset_name: str = "agent-eval-cases.jsonl", chain: bool = False,
 ) -> list[dict[str, Any]]:
     configure_telemetry(AzureApi(credential), config)
     receipts = json.loads((root / "artifacts" / "agents.json").read_text(encoding="utf-8"))
     dataset = root / dataset_name
     cases = [json.loads(line) for line in dataset.read_text(encoding="utf-8").splitlines() if line.strip()]
-    if case_ids:
+    if chain:
+        order = [spec.slug for spec in AGENTS]
+        cases = sorted((c for c in cases if c["kind"] == "nominal"), key=lambda c: order.index(c["agent"]))
+    elif case_ids:
         cases = [case for case in cases if case["id"] in case_ids]
     run_id = str(uuid.uuid4())
     started_at = datetime.now(timezone.utc).isoformat()
@@ -193,6 +199,13 @@ def agent_eval(
     directory = root / "artifacts" / "agent-eval"
     directory.mkdir(parents=True, exist_ok=True)
     specs = {spec.slug: spec for spec in AGENTS}
+    chain_correlation = str(uuid.uuid4()) if chain else None
+    chain_cm = trace.get_tracer("meridian.agent-eval").start_as_current_span("meridian.agent.chain") if chain else None
+    if chain_cm:
+        chain_span = chain_cm.__enter__()
+        chain_span.set_attributes({"meridian.eval": "agent-chain", "meridian.correlation_id": chain_correlation, "meridian.run_id": run_id})
+        LOGGER.info("chain correlation_id=%s trace_id=%032x", chain_correlation, chain_span.get_span_context().trace_id)
+    handoff = ""
     with AIProjectClient(endpoint=project_endpoint(config), credential=credential, allow_preview=True) as project, \
             project.get_openai_client(max_retries=2, timeout=240) as client:
         declared = {
@@ -205,7 +218,7 @@ def agent_eval(
             for attempt in range(1, 6):
                 record = run_case(
                     client, name, receipts[name]["version"], config["model"]["deployment"], case, instructions,
-                    credential, declared[name],
+                    credential, declared[name], correlation=chain_correlation, handoff=handoff,
                 )
                 record["attempt"] = attempt
                 message = record.get("error_message", "")
@@ -213,21 +226,28 @@ def agent_eval(
                     break
                 LOGGER.info("%s attempt %d transient error, retrying", case["id"], attempt)
                 time.sleep(40)
+            if chain and record.get("result"):
+                handoff = f"{record['agent']} ({record['result'].get('status')}): {record['result'].get('summary', '')[:600]}"
             record.update({"run_id": run_id, "started_at": started_at, "model_deployment": config["model"]["deployment"]})
+            if chain:
+                record["chain_step"] = index + 1
             records.append(record)
             (directory / f"{run_id}.json").write_text(json.dumps(records, indent=2, ensure_ascii=False), encoding="utf-8")
             judges = record.get("judges", {})
             LOGGER.info(
-                "%s %s decision=%s reasoning=%s adherence=%s", case["id"], "PASS" if record["passed"] else "FAIL",
+                "%s %s decision=%s reasoning=%s adherence=%s conv=%s", case["id"], "PASS" if record["passed"] else "FAIL",
                 judges.get("decision_correctness", {}).get("passed"), judges.get("reasoning_quality", {}).get("score"),
-                judges.get("task_adherence", {}).get("score"),
+                judges.get("task_adherence", {}).get("score"), record.get("conversation_id"),
             )
             if index < len(cases) - 1:
                 time.sleep(20)
+    if chain_cm:
+        chain_cm.__exit__(None, None, None)
     provider = trace.get_tracer_provider()
     if hasattr(provider, "force_flush"):
         provider.force_flush()
-    (root / "artifacts" / "agent-eval.json").write_text(json.dumps(records, indent=2, ensure_ascii=False), encoding="utf-8")
+    target = "agent-chain.json" if chain else "agent-eval.json"
+    (root / "artifacts" / target).write_text(json.dumps(records, indent=2, ensure_ascii=False), encoding="utf-8")
     LOGGER.info("run %s: %d/%d passed", run_id, sum(r["passed"] for r in records), len(records))
     return records
 

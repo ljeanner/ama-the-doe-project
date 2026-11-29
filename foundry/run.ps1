@@ -3,7 +3,8 @@ param(
     [ValidateSet('infrastructure', 'model', 'connections', 'knowledge', 'seed-sharepoint', 'agents', 'verify', 'evaluate', 'grade', 'compare', 'verify-sources', 'verify-correlation', 'agent-eval')]
     [string] $Command,
     [string[]] $Case,
-    [guid] $Run
+    [guid] $Run,
+    [switch] $Chain
 )
 $ErrorActionPreference = 'Stop'
 $arguments = @($Command, '--root', $PSScriptRoot)
@@ -12,6 +13,9 @@ foreach ($caseId in $Case) {
 }
 if ($PSBoundParameters.ContainsKey('Run')) {
     $arguments += @('--run', $Run.ToString())
+}
+if ($Chain) {
+    $arguments += '--chain'
 }
 if (Test-Path -LiteralPath "$PSScriptRoot\.sdk-packages") {
     $runtime = Join-Path $env:ProgramFiles 'Microsoft SDKs\Azure\CLI2\python.exe'
