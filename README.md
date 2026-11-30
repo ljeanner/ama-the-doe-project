@@ -51,6 +51,24 @@ The demo reproduces the functional flow, not the production landing zone.
 
 Foundry runs in Sweden Central (the Agent Service is not available in North Europe). Applications, AI Search and Log Analytics run in North Europe.
 
+## Agent evaluation
+
+`foundry/agent-eval-cases.jsonl` holds a ground-truth dataset: a nominal and an adversarial case per agent (10 cases). Each case runs the real Foundry agent through APIM, Container Apps and PostgreSQL (read-only MCP tools), then three judges score it: decision correctness (deterministic checks), reasoning quality and task adherence (LLM judges, 1–5).
+
+```powershell
+cd foundry
+.\run.ps1 agent-eval              # all cases
+.\run.ps1 agent-eval -Case intake-nominal
+.\run.ps1 agent-eval -Chain       # the 5 nominal cases in sequence: one correlation_id, one trace, handoff between agents
+cd ..\mission-operations
+npx tsx scripts/emit-eval.ts ../foundry/artifacts/agent-eval.json   # push results to Fabric (eval.case events)
+```
+
+- Every case opens its own Foundry conversation. The span `meridian.agent.evaluate` carries `gen_ai.conversation.id`, so the run is traceable per conversation in Foundry tracing and in Application Insights.
+- Limits: the LLM judges are not deterministic (the same case can score 3 or 5), and in chain mode each step uses a different request (101–105): it is a sequence with handoff context, not one request followed end to end.
+- Lesson learned: the APIM product `meridian-mcp` had a weekly call quota that was exhausted, which made every direct tool call fail with `tool_user_error`. The quota is now set in `services/infra/resources.bicep`; check it first when tools fail.
+- Fabric: if `eval.case` events do not show up after a capacity pause, resume the Eventstream destinations (they stay `Paused`).
+
 ## Getting started
 
 Each folder has its own README. Deployment order: `services/` (`azd up`), then `foundry/`, then `rayfin/`, then Fabric.
