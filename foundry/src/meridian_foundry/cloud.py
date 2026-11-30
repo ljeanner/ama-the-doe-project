@@ -186,6 +186,8 @@ def provision_infrastructure(api: AzureApi, config: dict[str, Any]) -> dict[str,
         api, ids["account"], search["identity"]["principalId"],
         "Cognitive Services User", service=True,
     )
+    for principal in (project["identity"]["principalId"], account["identity"]["principalId"]):
+        assign_role(api, ids["insights"], principal, "Monitoring Metrics Publisher", service=True)
     api.arm_put(ids["project"] + "/connections/meridian-app-insights", {
         "properties": {
             "category": "AppInsights", "authType": "ProjectManagedIdentity",

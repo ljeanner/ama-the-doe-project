@@ -114,6 +114,8 @@ def run_case(
     span.set_attributes({
         "meridian.eval": "agent-ground-truth", "meridian.agent": name, "meridian.version": version,
         "meridian.case": case["id"], "meridian.case_kind": case["kind"], "meridian.correlation_id": correlation,
+        "gen_ai.operation.name": "invoke_agent", "gen_ai.agent.name": name, "gen_ai.agent.id": f"{name}:{version}",
+        "gen_ai.agent.version": str(version), "gen_ai.provider.name": "microsoft.foundry",
     })
     try:
         structured: dict[str, str] = {}
