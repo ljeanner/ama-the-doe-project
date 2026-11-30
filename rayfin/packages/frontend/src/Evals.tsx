@@ -9,6 +9,7 @@ interface EvalCase {
   decision: { passed?: boolean; failed: string[] }; reasoning: Judge; adherence: Judge; summary?: string;
 }
 export const EVAL_EVENT_TYPES = ['eval.case'];
+const FOUNDRY_TRACING = 'https://ai.azure.com/resource/tracing?wsid=' + encodeURIComponent('/subscriptions/c268e9e4-d5f8-4c82-bf63-19746f3957b9/resourceGroups/rg-ama-doe-test/providers/Microsoft.CognitiveServices/accounts/aif-ama-bpz7w37weprgs/projects/meridian-agents') + '&tid=7ba2f961-e4d9-4537-ab4d-08b4e62b8cd2';
 
 export const parseEvals = (rows: EvalRow[]): EvalCase[] => {
   const unique = [...new Map(rows.map(row => [row.eventId, row])).values()];
@@ -62,7 +63,7 @@ export function Evals({ rows }: { rows: EvalRow[] }) {
                     <td className="px-300 py-200" title={c.reasoning.reason}>{score(c.reasoning)}</td>
                     <td className="px-300 py-200" title={c.adherence.reason}>{score(c.adherence)}</td>
                     <td className="px-300 py-200 text-200">{[...new Set(c.toolCalls)].join(', ') || '—'}</td>
-                    <td className="px-300 py-200 font-mono text-200">{c.conversationId.slice(0, 22)}…</td>
+                    <td className="px-300 py-200 font-mono text-200"><a href={FOUNDRY_TRACING} target="_blank" rel="noreferrer" className="underline" title={`Open Foundry Tracing, then filter on ${c.conversationId}`} onClick={() => void navigator.clipboard?.writeText(c.conversationId)}>{c.conversationId.slice(0, 22)}…</a></td>
                   </tr>))}</tbody>
               </table>
             </div>
